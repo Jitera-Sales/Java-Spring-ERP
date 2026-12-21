@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Data
 @NoArgsConstructor
@@ -28,5 +29,6 @@ public class EmployeeDto {
 
     private Boolean active;
 
-    private String password; // Consider excluding this field in responses
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String password;
 }
