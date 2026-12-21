@@ -42,7 +42,6 @@ public class EmployeeService {
                 .deduction(employee.getDeduction())
                 .performanceRating(employee.getPerformanceRating() != null ? String.valueOf(employee.getPerformanceRating()) : null)
                 .active(employee.getIsActive())
-                .password(employee.getPassword())
                 .build();
     }
 
