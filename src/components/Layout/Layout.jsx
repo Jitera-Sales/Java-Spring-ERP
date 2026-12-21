@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, Link } from 'react-router-dom';
 import { Container, Navbar, Nav, NavDropdown } from 'react-bootstrap';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -18,7 +18,7 @@ const Layout = () => {
       {/* ナビゲーションバー */}
       <Navbar bg="dark" variant="dark" expand="lg" className="mb-0">
         <Container fluid>
-          <Navbar.Brand href="/">
+          <Navbar.Brand as={Link} to="/">
             休暇管理システム
           </Navbar.Brand>
           
@@ -26,9 +26,14 @@ const Layout = () => {
           
           <Navbar.Collapse id="basic-navbar-nav">
             <Nav className="me-auto">
-              <Nav.Link href="/leave-management">
+              <Nav.Link as={Link} to="/leave-management">
                 休暇管理
               </Nav.Link>
+              {(user?.role === 'ADMIN' || user?.role === 'HR') && (
+                <Nav.Link as={Link} to="/employees">
+                  従業員管理
+                </Nav.Link>
+              )}
             </Nav>
             
             <Nav>

@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './hooks/useAuth';
 import LeaveManagementPage from './components/LeaveManagement/LeaveManagementPage';
+import EmployeeManagementPage from './components/Employees/EmployeeManagementPage';
 import LoginPage from './components/Auth/LoginPage';
 import Layout from './components/Layout/Layout';
 import ProtectedRoute from './components/Auth/ProtectedRoute';
@@ -29,6 +30,7 @@ function App() {
               {/* 休暇管理画面 */}
               <Route index element={<Navigate to="/leave-management" replace />} />
               <Route path="leave-management" element={<LeaveManagementPage />} />
+              <Route path="employees" element={<EmployeeManagementPage />} />
             </Route>
             
             {/* 404ページ */}
