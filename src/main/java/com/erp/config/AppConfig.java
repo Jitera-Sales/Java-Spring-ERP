@@ -32,6 +32,8 @@ public class AppConfig {
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))  // Stateless authentication
             .authorizeHttpRequests(authz -> authz
                 // Role-based access control for your ERP project
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/leaves", "/api/leaves/filter").hasAnyRole("HR", "ADMIN")
+                .requestMatchers(org.springframework.http.HttpMethod.PUT, "/api/leaves/*/status").hasAnyRole("HR", "ADMIN")
                 .requestMatchers("/api/finance/**").hasRole("FINANCE") // Only Finance role can access finance-related APIs
                 .requestMatchers("/api/hr/**").hasRole("HR") // Only HR role can access HR-related APIs
                 .requestMatchers("/api/inventory/**").hasRole("INVENTORY") // Only Inventory role can access inventory-related APIs

@@ -33,6 +33,7 @@ public class EmployeeLeaveDto {
 
     @NotNull(message = "Reason is required")
     private String reason;
+    private String approvalComment;
 
     private String status;
 }

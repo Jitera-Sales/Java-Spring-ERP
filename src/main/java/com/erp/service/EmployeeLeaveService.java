@@ -1,4 +1,7 @@
 package com.erp.service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 
 import com.erp.dto.EmployeeLeaveDto;
 import com.erp.entity.Employee;
@@ -86,30 +89,22 @@ public class EmployeeLeaveService {
         return mapToDto(savedLeave);
     }
 
-    // Update leave status (e.g. Approve/Reject)
-    public EmployeeLeaveDto updateLeaveStatus(Long id, String status) {
-        logger.info("Updating leave status for ID: {} to {}", id, status);
-
-        EmployeeLeave leave = employeeLeaveRepository.findById(id)
-                .orElseThrow(() -> {
-                    logger.error("Leave request not found with ID: {}", id);
-                    return new RuntimeException("Leave request not found with ID: " + id);
-                });
-
-        try {
-            leave.setStatus(EmployeeLeave.LeaveStatus.valueOf(status.toUpperCase()));
-        } catch (IllegalArgumentException e) {
-            logger.error("Invalid leave status: {}", status);
-            throw new IllegalArgumentException("Invalid leave status: " + status);
+    @Transactional
+    public EmployeeLeaveDto updateLeaveStatus(Long id, String status, String comment) {
+        if (!("APPROVED".equalsIgnoreCase(status) || "REJECTED".equalsIgnoreCase(status))
+                || (comment != null && comment.length() > 500)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
-
-        EmployeeLeave updatedLeave = employeeLeaveRepository.save(leave);
-        logger.info("Leave status updated for ID: {} to {}", id, updatedLeave.getStatus());
-
-        return mapToDto(updatedLeave);
+        EmployeeLeave leave = employeeLeaveRepository.findForUpdateById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (leave.getStatus() != EmployeeLeave.LeaveStatus.PENDING) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Already decided");
+        }
+        leave.setStatus(EmployeeLeave.LeaveStatus.valueOf(status.toUpperCase(java.util.Locale.ROOT)));
+        leave.setApprovalComment(comment == null ? null : comment.strip());
+        return mapToDto(employeeLeaveRepository.save(leave));
     }
 
-    // Get all leaves paginated
     public Page<EmployeeLeaveDto> getAllLeaves(Pageable pageable) {
         logger.info("Fetching all leaves with pagination - Page: {}, Size: {}", pageable.getPageNumber(), pageable.getPageSize());
         return employeeLeaveRepository.findAll(pageable).map(this::mapToDto);
@@ -124,6 +119,7 @@ public class EmployeeLeaveService {
         dto.setStartDate(leave.getStartDate());
         dto.setEndDate(leave.getEndDate());
         dto.setReason(leave.getReason());
+        dto.setApprovalComment(leave.getApprovalComment());
         dto.setStatus(leave.getStatus().toString());
         return dto;
     }
