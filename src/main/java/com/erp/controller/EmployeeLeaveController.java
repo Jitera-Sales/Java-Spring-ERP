@@ -44,11 +44,20 @@ public class EmployeeLeaveController {
         return ResponseEntity.ok(employeeLeaveService.createLeaveRequest(dto));
     }
 
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    public ResponseEntity<Void> decisionError(org.springframework.web.server.ResponseStatusException error) {
+        return ResponseEntity.status(error.getStatusCode()).build();
+    }
+
+    public record Decision(String comment) {}
+
     // ✅ HR or Admin approves or rejects leave
     @PreAuthorize("hasRole('HR') or hasRole('ADMIN')")
     @PutMapping("/{id}/status")
-    public ResponseEntity<EmployeeLeaveDto> updateLeaveStatus(@PathVariable Long id, @RequestParam String status) {
-        return ResponseEntity.ok(employeeLeaveService.updateLeaveStatus(id, status));
+    public ResponseEntity<EmployeeLeaveDto> updateLeaveStatus(@PathVariable Long id, @RequestParam String status,
+            @RequestBody(required = false) Decision decision) {
+        return ResponseEntity.ok(employeeLeaveService.updateLeaveStatus(id, status,
+                decision == null ? null : decision.comment()));
     }
 
     // ✅ Admin or HR can view all leave requests

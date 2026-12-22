@@ -13,6 +13,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface EmployeeLeaveRepository extends JpaRepository<EmployeeLeave, Long> {
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    java.util.Optional<EmployeeLeave> findForUpdateById(Long id);
+
     // Method to find EmployeeLeave records based on Employee and a date range
     List<EmployeeLeave> findByEmployeeAndStartDateBetween(Employee employee, LocalDate startDate, LocalDate endDate);
     List<EmployeeLeave> findByStartDateBetween(LocalDate startDate, LocalDate endDate);

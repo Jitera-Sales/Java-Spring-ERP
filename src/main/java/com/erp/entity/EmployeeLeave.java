@@ -33,6 +33,8 @@ public class EmployeeLeave {
     private LeaveStatus status;
 
     private String reason;
+    @Column(length = 500)
+    private String approvalComment;
 
     public enum LeaveStatus {
         PENDING, APPROVED, REJECTED

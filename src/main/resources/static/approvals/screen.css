@@ -1,0 +1,29 @@
+* {box-sizing:border-box}
+body {margin:0;background:#f2f5fa;color:#152c46;font:16px/1.65 system-ui,sans-serif}
+main {max-width:1180px;margin:auto;padding:4vw 3vw}
+header,.bar,footer {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar {align-items:end}
+h1 {font-size:1.8rem}
+h2 {font-size:1.15rem;margin:0}
+form,dialog,table {background:white;border:1px solid #d7e0ec;border-radius:14px;padding:22px}
+hr {border:0;border-top:1px solid #dae4ee;margin:24px 0}
+input,select,textarea,button {display:block;padding:9px 12px;border-radius:7px;border:1px solid #acbcd0;font:inherit;color:inherit;background:white;max-width:100%}
+label {font-size:.9rem;max-width:100%}
+button {cursor:pointer;font-weight:600}
+button:hover {border-color:#035ada}
+button:disabled {cursor:default;opacity:.45}
+.primary {color:white;background:#1456bc}
+#reject,#error,#message {color:#ab3030}
+#mode {background:#dceaff;padding:12px;border-radius:8px}
+#mode.demo {background:#ffedc1}
+#filters {margin-bottom:22px}
+.scroll {overflow:auto;margin:14px 0}
+table {width:100%;border-spacing:0;white-space:nowrap;text-align:left;padding:6px 14px}
+th,td {padding:13px;border-bottom:1px solid #e5ebf2}
+th {color:#526982;font-size:.88rem}
+dialog {width:min(94%,540px);color:inherit}
+dialog::backdrop {background:#10253d80}
+#description {white-space:pre-wrap;overflow-wrap:anywhere}
+textarea {width:100%}
+footer {justify-content:center}
+[hidden] {display:none!important}

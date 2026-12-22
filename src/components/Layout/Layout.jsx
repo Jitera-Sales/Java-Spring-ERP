@@ -29,6 +29,9 @@ const Layout = () => {
               <Nav.Link href="/leave-management">
                 休暇管理
               </Nav.Link>
+              {['HR', 'ADMIN'].includes(user?.role) && (
+                <Nav.Link href="/approvals/index.html">申請・承認管理</Nav.Link>
+              )}
             </Nav>
             
             <Nav>
